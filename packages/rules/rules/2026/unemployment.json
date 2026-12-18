@@ -1,0 +1,13 @@
+{
+  "year": 2026, "status": "confirmed",
+  "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+  "sourceNote": "LGSS art. 270 (70% nos primeiros 180 dias, 60% depois; máx. 175/200/225% e mín. 80/107% do IPREM mensal + 1/6) e art. 269 (duração). IPREM 2026 = 600 €/mês (Seg. Social, Orden PJC/297/2026 página). SEPE: compatibilidade com autônomo até 270 dias (pedir em 15 dias; 100% da prestação, IRPF sim, cotização SS não); pagamento único até 100% do pendente (mín. 3 mensalidades pendentes, pedir ANTES do alta, desconta juro legal), isento de IRPF se aplicado ao fim e mantendo a atividade 5 anos (LIRPF art. 7.n). NÃO verificado: retenção de IRPF aplicada pelo SEPE; taxa do juro legal descontado no pagamento único.",
+  "retrievedAt": "2026-12-17",
+  "iprem": { "monthly": 600, "extraPaymentsUplift": 0.1666666667 },
+  "share": { "first": 0.70, "after": 0.60, "firstDays": 180 },
+  "maxPctByChildren": [1.75, 2.00, 2.25],
+  "minPctByChildren": [0.80, 1.07, 1.07],
+  "compatibilityMaxDays": 270,
+  "pagoUnicoMinPendingMonths": 3,
+  "pagoUnicoLockYears": 4
+}

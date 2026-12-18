@@ -1,0 +1,15 @@
+# ASSUMPTIONS
+- `social-security` 2026 e `irpf` estatal confirmados no BOE. Escalas autonómicas = escala estatal supletória (aproximação). Tarifa plana, cese e FP do RETA de memória.
+- Seção 6 do spec não está disponível nesta sessão; nada foi copiado dela.
+- Deduções por ascendentes, discapacidade, hipoteca e pensiones ainda ignoradas.
+- Sem base mínima por grupo de cotização no empregado (usa só mínimo/máximo gerais).
+- Modelo 130 = 20% de (ingresos − gastos − cuota SS)/4, sem retenções nem trimestres reais.
+- RETA: base = mínima do tramo (ou a escolhida dentro do tramo); gastos de difícil justificación 5% (máx. 2.000 €).
+- Pluriactividad: umbral anual 17.323,68 € sem prorrata; soma CC empregado+empresa (28,3% da base) + CC RETA (28,3%) do ano; em tarifa plana a parte CC é tratada como 0 (simplificação).
+- Retenção do empregador calculada como se o salário fosse anual completo (pagador ignora a atividade autônoma); o acerto sai na Renta.
+- IVA por devengo (data da fatura), não por caixa. IVA soportado só entra se `deductibleVat` não for false.
+- Gastos de difícil justificación 5% (máx. 2.000 €) só no IRPF anual, não no 130.
+- Beckham: sem mínimo pessoal e sem dedução da Seguridad Social (premissa não verificada). Paro conta como renda de fonte espanhola.
+- Paro: retenção de IRPF pelo SEPE assumida 0 (acerto na Renta); juro legal no pagamento único assumido 0%.
+- 2027: base máxima, tabela RETA e escalas IRPF = valores de 2026/2025 (projeção).
+- Fora do escopo: convênio Espanha–Reino Unido (dividendos 10%), sociedade profissional (75%), Ltd no Reino Unido, permiso de residencia.

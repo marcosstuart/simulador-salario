@@ -1,0 +1,8 @@
+{
+  "name": "simulador-salario",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": { "test": "vitest run", "typecheck": "tsc -b --noEmit false" },
+  "devDependencies": { "typescript": "^5.6.0", "vitest": "^2.1.0", "zod": "^3.23.8" }
+}
