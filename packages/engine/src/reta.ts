@@ -1,5 +1,5 @@
 import { loadRules } from '@sim/rules';
-import { applyScale, regionWarnings } from './employee';
+import { applyScale, ceutaMelillaFactor, minimumTax, regionWarnings } from './employee';
 
 export interface RetaInput {
   year: number;
@@ -43,8 +43,8 @@ export function calcReta(i: RetaInput): RetaResult {
   warnings.push(...regionWarnings(irpf, i.region, !!regional));
   const rs = regional ?? irpf.stateScale;
   const tax = applyScale(taxableProfit, irpf.stateScale) + applyScale(taxableProfit, rs);
-  const min = applyScale(irpf.personalMinimum, irpf.stateScale) + applyScale(irpf.personalMinimum, rs);
-  const irpfAnnual = r2(Math.max(0, tax - min));
+  const min = minimumTax(irpf, i.region, 0, rs);
+  const irpfAnnual = r2(Math.max(0, tax - min) * ceutaMelillaFactor(irpf, i.region));
 
   const netAnnual = r2(i.annualRevenue - i.annualDeductibleExpenses - feeAnnual - irpfAnnual);
   // Modelo 130: 20% do rendimento neto (ingresos - gastos) do trimestre (aprox. anual/4)

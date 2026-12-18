@@ -65,7 +65,7 @@ function Editor({ v, set, o }: { v: Inputs; set: (i: Inputs) => void; o: Output 
   const emp = (p: Partial<Inputs['emp']>) => set({ ...v, emp: { ...v.emp, ...p } });
   const aut = (p: Partial<Inputs['aut']>) => set({ ...v, aut: { ...v.aut, ...p } });
   const paro = (p: Partial<Inputs['paro']>) => set({ ...v, paro: { ...v.paro, ...p } });
-  const beck = Help({ id: 'h-beckham', label: 'Lei Beckham', children: <>Regime especial para quem se mudou para a Espanha a trabalho e pediu a adesão: paga 24% fixo de imposto sobre o salário (até 600.000 €), sem as deduções normais. Vale no ano da mudança e nos 5 seguintes. <b>Não combina com ser autônomo.</b> Se você não pediu, deixe desligado.</> });
+  const beck = Help({ id: 'h-beckham', label: 'Lei Beckham', children: <>Regime especial para quem se mudou para a Espanha a trabalho e pediu a adesão: paga 24% fixo de imposto sobre o salário (até 600.000 €), sem as deduções normais. Vale no ano da mudança e nos 5 seguintes. <b>Não combina com ser autônomo comum</b> (a lei só abre exceção para atividade de empreendedor, empresas emergentes e pesquisa e inovação, que o simulador não trata). Se você não pediu, deixe desligado.</> });
   const reg = Help({ id: 'h-region', label: 'Onde você mora', children: <>Cada região da Espanha cobra uma parte do imposto de renda com tabela própria, então o resultado muda um pouco. País Basco e Navarra têm sistema à parte e não estão aqui.</> });
   const kids = Help({ id: 'h-kids', label: 'Filhos', children: <>Filhos menores de 25 anos que moram com você e ganham pouco reduzem seu imposto.</> });
   const [empMore, setEmpMore] = useState(false);
@@ -223,7 +223,7 @@ const PT_NOTE: [RegExp, string][] = [
 function techNotes(o: Output) {
   const raw = [...o.r.warnings, ...o.r.notes, ...(o.r.freelance?.notes ?? [])];
   const kept = raw.filter((w) => !PT_NOTE.some(([re]) => re.test(w)));
-  if (kept.length < raw.length) kept.unshift('Parte das regras de 2026 (imposto de renda, autônomos) está marcada como provisória: valores oficiais conferidos nas fontes, mas com itens ainda por confirmar. A tabela regional de Valência e Extremadura é a de 2026; as demais são as de 2025.');
+  if (kept.length < raw.length) kept.unshift('Parte das regras de 2026 está marcada como provisória: valores conferidos nas fontes oficiais, mas com itens ainda por confirmar (veja os pontos acima).');
   return [...new Set(kept)];
 }
 function Result({ o, unit, setUnit }: { o: Output; unit: Unit; setUnit: (u: Unit) => void }) {

@@ -25,6 +25,8 @@ export const SocialSecurityRules = Meta.extend({
     contingenciasComunes: z.number(), mei: z.number(), formacionProfesional: z.number(),
     desempleoIndefinido: z.number(), desempleoTemporal: z.number(),
   }),
+  // Cotização adicional de solidaridad (LGSS art. 19 bis): parte do TRABALHADOR sobre a retribuição mensal acima de monthlyBaseMax; upTo = limite superior absoluto da faixa.
+  solidarityWorker: z.array(z.object({ upTo: z.number().nullable(), rate: z.number() })).min(1),
 });
 
 export const IrpfRules = Meta.extend({
@@ -34,6 +36,10 @@ export const IrpfRules = Meta.extend({
   regionalScalesStatus: Status.optional(),
   regionalScalesSource: z.string().url().optional(),
   personalMinimum: z.number(),
+  // LIRPF art. 68.4: residentes em Ceuta e Melilla deduzem este percentual da cuota (estatal + regional) sobre rendas obtidas lá.
+  ceutaMelillaDeduction: z.number().optional(),
+  // Mínimo pessoal/por descendentes PRÓPRIO da comunidade, só para a parte regional (LIRPF art. 56.3). Sem entrada = usa o do Estado.
+  regionalMinimums: z.record(z.string(), z.object({ personal: z.number(), descendants: z.array(z.number()).min(1) })).optional(),
   descendantsMinimum: z.array(z.number()).min(1),
   otherExpenses: z.number(),
   workIncomeReduction: z.object({
@@ -54,7 +60,9 @@ export const RetaRules = Meta.extend({
 
 export const TaxMiscRules = Meta.extend({
   iva: z.object({ general: z.number(), reduced: z.number(), superReduced: z.number() }),
-  withholding: z.object({ professional: z.number(), professionalNew: z.number(), newActivityYears: z.number() }),
+  withholding: z.object({ professional: z.number(), professionalNew: z.number(), newActivityYears: z.number(),
+    // RIRPF art. 86.2: retenção mínima do trabalho em contratos de duração inferior a 1 ano (1% em Ceuta e Melilla, com a dedução do art. 68.4 LIRPF)
+    shortContractMin: z.number(), shortContractMinCeutaMelilla: z.number() }),
   paymentOnAccount: z.object({ rate: z.number(), exemptIfPriorYearRetainedShare: z.number() }),
   pluriactividad: z.object({ threshold: z.number(), refundShare: z.number(), capShareOfRetaCC: z.number() }),
   beckham: z.object({ rate: z.number(), threshold: z.number(), rateAbove: z.number(), extraYears: z.number(), withholdingWork: z.number() }),

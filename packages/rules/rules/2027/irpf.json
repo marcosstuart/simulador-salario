@@ -2,7 +2,7 @@
   "year": 2027,
   "status": "projected",
   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
-  "sourceNote": "2027 ATUALIZADO 18-dez-2026: dedução DA 61ª nova (RDL 38/2026 art. 5, BOE-A-2026-24120, convalidado por Resolución de 26-11-2026, BOE-A-2026-25021: 1.033,58 € até 18.004 €, limite 23.171,89 €); Valência pela Ley 5/2026 DT 3ª; Extremadura 7,75%/9,75%. Demais valores = cópia de 2026. | PROJEÇÃO 2027: cópia dos valores de 2026 (nada oficial publicado salvo o indicado). Original: LIRPF consolidada (BOE-A-2006-20764), CONFIRMADOS: art. 63 escala ESTATAL (9,5-24,5%), art. 57 mínimo 5.550, art. 58 descendentes 2.400/2.700/4.000/4.500, art. 19.2.f gastos 2.000, art. 20 reducción. NÃO verificado: escalas autonómicas (art. 74; cada CCAA aprova a sua) — engine usa a escala estatal como supletória (aproximação) e avisa. Faltam acréscimos (menor de 3 anos, ascendentes, discapacidade, >65 anos). | Escalas autonómicas: 15 CCAA de régimen común copiadas do Manual AEAT Renta 2025 (ejercicio 2025) e usadas como PROJEÇÃO para 2026 (status projected) até serem conferidas com as leis autonómicas 2026. Ceuta/Melilla e CCAA sem escala usam a estatal. País Vasco e Navarra (foral) NÃO suportados.",
+  "sourceNote": "MÍNIMOS REGIONAIS (18-dez-2026): GA = DL 1/2011 art. 4 bis (Ley 7/2022); AS = DL 2/2014 arts. 2 bis a 2 quinquies (Ley 3/2025, +10% sobre o Estado); IB = DL 1/2014 art. 2 (Ley 11/2023: +10% só em alguns itens; valores derivados por aritmética, a lei não traz números); CL, CM, EX, MC, CB, AR, RI: sem mínimo próprio relevante (RI só deficiência de descendentes, não modelada). CN = DLeg 1/2009 art. 18 quater (Ley 5/2024, vigente desde 1-1-2024); CE/ML: dedução de 60% da cuota para residentes (LIRPF art. 68.4.1.º, BOE-A-2006-20764), assumindo renda toda obtida na cidade; AN = Ley 5/2021 art. 23 bis (add. Decreto-ley 7/2022; BOE-A-2021-17915; escala do art. 23 conferida igual); MD = Decreto Legislativo 1/2010 arts. 2 a 2 quater, versão Ley 13/2023 (BOE consolidado BOCM-m-2010-90068); VC = Ley 13/1997 art. 2 bis (BOE-A-1998-8202). Catalunha: 5.550 = igual ao Estado (Código tributario art. 611-2). Demais CCAA: mínimo do Estado (não conferido). Acréscimos por idade, deficiência e menor de 3 anos NÃO modelados. 2027 = cópia de 2026 (projeção). | 2027 ATUALIZADO 18-dez-2026: dedução DA 61ª nova (RDL 38/2026 art. 5, BOE-A-2026-24120, convalidado por Resolución de 26-11-2026, BOE-A-2026-25021: 1.033,58 € até 18.004 €, limite 23.171,89 €); Valência pela Ley 5/2026 DT 3ª; Extremadura 7,75%/9,75%. Demais valores = cópia de 2026. | PROJEÇÃO 2027: cópia dos valores de 2026 (nada oficial publicado salvo o indicado). Original: LIRPF consolidada (BOE-A-2006-20764), CONFIRMADOS: art. 63 escala ESTATAL (9,5-24,5%), art. 57 mínimo 5.550, art. 58 descendentes 2.400/2.700/4.000/4.500, art. 19.2.f gastos 2.000, art. 20 reducción. NÃO verificado: escalas autonómicas (art. 74; cada CCAA aprova a sua) — engine usa a escala estatal como supletória (aproximação) e avisa. Faltam acréscimos (menor de 3 anos, ascendentes, discapacidade, >65 anos). | Escalas autonómicas: 15 CCAA de régimen común copiadas do Manual AEAT Renta 2025 (ejercicio 2025) e usadas como PROJEÇÃO para 2026 (status projected) até serem conferidas com as leis autonómicas 2026. Ceuta/Melilla e CCAA sem escala usam a estatal. País Vasco e Navarra (foral) NÃO suportados.",
   "retrievedAt": "2026-12-17",
   "stateScale": [
     {
@@ -482,6 +482,37 @@
       }
     ]
   },
+  "regionalMinimums": {
+    "AN": {
+      "personal": 5790,
+      "descendants": [2510, 2820, 4170, 4700]
+    },
+    "CN": {
+      "personal": 5606,
+      "descendants": [2424, 2727, 4040, 4545]
+    },
+    "AS": {
+      "personal": 6105,
+      "descendants": [2640, 2970, 4400, 4950]
+    },
+    "GA": {
+      "personal": 5789,
+      "descendants": [2503, 2816, 4172, 4694]
+    },
+    "IB": {
+      "personal": 5550,
+      "descendants": [2400, 2970, 4400, 4950]
+    },
+    "MD": {
+      "personal": 5956.65,
+      "descendants": [2575.85, 2897.83, 4400, 4950]
+    },
+    "VC": {
+      "personal": 6105,
+      "descendants": [2640, 2970, 4400, 4950]
+    }
+  },
+  "ceutaMelillaDeduction": 0.6,
   "personalMinimum": 5550,
   "descendantsMinimum": [
     2400,
