@@ -2,13 +2,13 @@
   "year": 2027,
   "status": "projected",
   "source": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-7296",
-  "sourceNote": "PROJEÇÃO 2027: base máxima 2027 NÃO verificada (usa 5.101,20 € de 2026); tipos de 2026. | PROJEÇÃO 2027: cópia dos valores de 2026 (nada oficial publicado salvo o indicado). Original: Orden PJC/297/2026 (BOE-A-2026-7296), arts. 3-4 e página Seg. Social. monthlyBaseMin = grupos 4-7 (1.424,40); grupo 1 = 1.989,30, grupo 2 = 1.649,70, grupo 3 = 1.435,20 (ainda não modelados por grupo).",
+  "sourceNote": "2027: MEI 1,0 ponto (0,17 trabalhador) pela LGSS DT 43ª, conferido em 18-dez-2026. | PROJEÇÃO 2027: base máxima 2027 NÃO verificada (usa 5.101,20 € de 2026); tipos de 2026. | PROJEÇÃO 2027: cópia dos valores de 2026 (nada oficial publicado salvo o indicado). Original: Orden PJC/297/2026 (BOE-A-2026-7296), arts. 3-4 e página Seg. Social. monthlyBaseMin = grupos 4-7 (1.424,40); grupo 1 = 1.989,30, grupo 2 = 1.649,70, grupo 3 = 1.435,20 (ainda não modelados por grupo).",
   "retrievedAt": "2026-12-17",
   "monthlyBaseMin": 1424.4,
   "monthlyBaseMax": 5101.2,
   "worker": {
     "contingenciasComunes": 0.047,
-    "mei": 0.0015,
+    "mei": 0.0017,
     "formacionProfesional": 0.001,
     "desempleoIndefinido": 0.0155,
     "desempleoTemporal": 0.016

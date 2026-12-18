@@ -124,12 +124,20 @@ export function compute(i: Inputs, depth = 0): Output {
   if (na > 0 || np > 0 || lump) confidence = 'media';
   if (na > 0 && i.aut.costMode === 'estimate') reasons.push('Os gastos do negócio são uma estimativa do simulador, não um número seu.');
   if (na > 0) reasons.push('O imposto do autônomo depende do que você realmente faturar e gastar.');
+  if (na > 0 && r.difficultJustification.provisional) { confidence = confidence === 'alta' ? 'media' : confidence; reasons.push('Contei um desconto de 10% (até 3.000 €) sobre o lucro de autônomo, previsto num decreto de novembro de 2026 que o Congresso ainda não confirmou. Se não for confirmado, o imposto sobe algumas centenas de euros.'); }
   if (np > 0) reasons.push('Não considerei imposto retido pelo SEPE sobre o seguro-desemprego; ele é acertado na declaração.');
   if (lump) { notes.push({ tone: 'warn', text: 'Receber o seguro-desemprego de uma vez tem condições: o SEPE só paga o que você comprovar que vai investir no negócio, e o pedido precisa ser feito antes de se registrar como autônomo. Confirme no SEPE antes de contar com o valor.' }); confidence = 'indicativa'; reasons.push('O pagamento único do seguro-desemprego está simplificado: na prática o SEPE paga de uma vez só o que você comprovar como investimento.'); }
   if (r.beckhamLost) { confidence = 'indicativa'; reasons.push('Perder a Lei Beckham tem regras de transição que não simulei em detalhe.'); }
   if (i.beckham && !r.beckhamLost) reasons.push('Na Lei Beckham, rendas de fora da Espanha e de investimentos não entram nesta conta.');
   if (na > 0 && ['CN', 'CE', 'ML'].includes(i.region)) confidence = 'indicativa';
-  reasons.push('As tabelas de imposto regional usadas são as de 2025; as de 2026 ainda não foram todas publicadas.');
+  const REGION_OK = ['MD', 'CT', 'AN', 'VC'];
+  if (['PV', 'NC'].includes(i.region)) { confidence = 'indicativa'; reasons.push('País Basco e Navarra têm imposto de renda próprio, que o simulador não calcula. Usei a regra geral só como aproximação.'); }
+  else if (i.region === 'VC') reasons.push('A tabela de imposto da Comunidade Valenciana é a de 2026, conferida na lei. Falta aplicar o mínimo pessoal da região, que muda o imposto em poucas dezenas de euros.');
+  else if (REGION_OK.includes(i.region)) reasons.push('Para a sua região, o Ministério da Fazenda informa que a tabela de imposto de 2026 é igual à de 2025, que foi a que usei. Não li a lei regional.');
+  else { if (confidence === 'alta') confidence = 'media'; reasons.push('Para a sua região usei a tabela de imposto de 2025 e não conferi a lei regional de 2026. O imposto pode variar algumas dezenas de euros.'); }
+  if (r.employeeGross > 61214) { if (confidence === 'alta') confidence = 'media'; reasons.push('Acima de cerca de 61.000 € por ano existe uma contribuição extra pequena para a previdência (de 0,19% a 0,24% do que passa do teto). Não incluí.'); }
+  if (ne > 0 && (ne < 12 || i.emp.contract === 'temporal')) reasons.push('Em contratos de menos de um ano a empresa desconta no mínimo 2% de imposto por mês. Isso muda o valor mês a mês, não o total do ano.');
+  if (na > 0 && i.aut.firstTime) reasons.push('O valor da tarifa de estreante em 2026 (cerca de 89 € por mês) é uma estimativa: nenhuma norma publicada fixa esse número. O erro máximo é de uns 100 € por ano.');
   if (i.children > 0) reasons.push('Considerei que os filhos contam 100% para você e que não há outras deduções (aluguel, hipoteca, deficiência).');
 
   const names: Record<Kind, string> = { emp: 'com emprego', aut: 'como autônomo', both: 'com emprego e como autônomo', paro: 'com seguro-desemprego', autparo: 'como autônomo, com seguro-desemprego', none: 'sem renda' };

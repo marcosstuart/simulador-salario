@@ -2,7 +2,7 @@
   "year": 2026,
   "status": "provisional",
   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
-  "sourceNote": "LIRPF consolidada (BOE-A-2006-20764), CONFIRMADOS: art. 63 escala ESTATAL (9,5-24,5%), art. 57 mínimo 5.550, art. 58 descendentes 2.400/2.700/4.000/4.500, art. 19.2.f gastos 2.000, art. 20 reducción. NÃO verificado: escalas autonómicas (art. 74; cada CCAA aprova a sua) — engine usa a escala estatal como supletória (aproximação) e avisa. Faltam acréscimos (menor de 3 anos, ascendentes, discapacidade, >65 anos). | Escalas autonómicas: 15 CCAA de régimen común copiadas do Manual AEAT Renta 2025 (ejercicio 2025) e usadas como PROJEÇÃO para 2026 (status projected) até serem conferidas com as leis autonómicas 2026. Ceuta/Melilla e CCAA sem escala usam a estatal. País Vasco e Navarra (foral) NÃO suportados.",
+  "sourceNote": "LIRPF consolidada (BOE-A-2006-20764), CONFIRMADOS: art. 63 escala ESTATAL (9,5-24,5%), art. 57 mínimo 5.550, art. 58 descendentes 2.400/2.700/4.000/4.500, art. 19.2.f gastos 2.000, art. 20 reducción. ATUALIZADOS 18-dez-2026: VC (Ley 13/1997 art. 2, red. Ley 5/2026, BOE-A-2026-19331) e EX (dois primeiros tipos 7,75% e 9,75%, Hacienda Medidas 2026). Demais CCAA = escala 2025 (Hacienda diz que só VC e EX mudaram em 2026; as leis regionais não foram lidas). NÃO verificado: escalas autonómicas (art. 74; cada CCAA aprova a sua) — engine usa a escala estatal como supletória (aproximação) e avisa. Faltam acréscimos (menor de 3 anos, ascendentes, discapacidade, >65 anos). | Escalas autonómicas: 15 CCAA de régimen común copiadas do Manual AEAT Renta 2025 (ejercicio 2025) e usadas como PROJEÇÃO para 2026 (status projected) até serem conferidas com as leis autonómicas 2026. Ceuta/Melilla e CCAA sem escala usam a estatal. País Vasco e Navarra (foral) NÃO suportados.",
   "retrievedAt": "2026-12-17",
   "stateScale": [
     {
@@ -300,11 +300,11 @@
     "EX": [
       {
         "upTo": 12450.0,
-        "rate": 0.08
+        "rate": 0.0775
       },
       {
         "upTo": 20200.0,
-        "rate": 0.1
+        "rate": 0.0975
       },
       {
         "upTo": 24200.0,
@@ -438,47 +438,47 @@
     "VC": [
       {
         "upTo": 12000.0,
-        "rate": 0.09
+        "rate": 0.088
       },
       {
         "upTo": 22000.0,
-        "rate": 0.12
+        "rate": 0.117
       },
       {
         "upTo": 32000.0,
-        "rate": 0.15
+        "rate": 0.146
       },
       {
         "upTo": 42000.0,
-        "rate": 0.175
+        "rate": 0.17
       },
       {
         "upTo": 52000.0,
-        "rate": 0.2
+        "rate": 0.194
       },
       {
         "upTo": 62000.0,
-        "rate": 0.225
+        "rate": 0.219
       },
       {
         "upTo": 72000.0,
-        "rate": 0.25
+        "rate": 0.244
       },
       {
         "upTo": 100000.0,
-        "rate": 0.265
+        "rate": 0.261
       },
       {
         "upTo": 150000.0,
-        "rate": 0.275
+        "rate": 0.2735
       },
       {
         "upTo": 200000.0,
-        "rate": 0.285
+        "rate": 0.2835
       },
       {
         "upTo": null,
-        "rate": 0.295
+        "rate": 0.2935
       }
     ]
   },

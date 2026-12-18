@@ -59,6 +59,8 @@ export const TaxMiscRules = Meta.extend({
   pluriactividad: z.object({ threshold: z.number(), refundShare: z.number(), capShareOfRetaCC: z.number() }),
   beckham: z.object({ rate: z.number(), threshold: z.number(), rateAbove: z.number(), extraYears: z.number(), withholdingWork: z.number() }),
   startActivity: z.object({ reduction: z.number(), cap: z.number(), maxFormerEmployerShare: z.number() }),
+  // Gastos de difícil justificação (estimación directa simplificada): % do rendimento e teto anual em €.
+  difficultJustification: z.object({ rate: z.number(), cap: z.number(), provisional: z.boolean() }),
   employerContingenciasComunes: z.number(),
   filingDeadlines: z.record(z.string(), z.string()),
 });

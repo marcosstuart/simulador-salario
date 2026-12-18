@@ -223,7 +223,7 @@ const PT_NOTE: [RegExp, string][] = [
 function techNotes(o: Output) {
   const raw = [...o.r.warnings, ...o.r.notes, ...(o.r.freelance?.notes ?? [])];
   const kept = raw.filter((w) => !PT_NOTE.some(([re]) => re.test(w)));
-  if (kept.length < raw.length) kept.unshift('Parte das regras de 2026 (imposto de renda, autônomos) está marcada como provisória: valores oficiais conferidos nas fontes, mas com itens ainda por confirmar. A tabela regional é a de 2025.');
+  if (kept.length < raw.length) kept.unshift('Parte das regras de 2026 (imposto de renda, autônomos) está marcada como provisória: valores oficiais conferidos nas fontes, mas com itens ainda por confirmar. A tabela regional de Valência e Extremadura é a de 2026; as demais são as de 2025.');
   return [...new Set(kept)];
 }
 function Result({ o, unit, setUnit }: { o: Output; unit: Unit; setUnit: (u: Unit) => void }) {

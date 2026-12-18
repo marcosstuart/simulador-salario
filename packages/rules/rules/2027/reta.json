@@ -2,12 +2,12 @@
   "year": 2027,
   "status": "projected",
   "source": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-7296",
-  "sourceNote": "PROJEÇÃO 2027: tabela RETA 2027 = tabela 2025/2026 (RDL 46/2026) com bases máx. dos tramos 11–12 = teto 2027 (não verificado; usa 5.101,20). | PROJEÇÃO 2027: cópia dos valores de 2026 (nada oficial publicado salvo o indicado). Original: Tramos/bases (tabla reducida+general), CC 28,30%, CP 1,30% e MEI 0,90% CONFIRMADOS na Orden PJC/297/2026 art. RETA. Cese de actividad 0,90% e FP 0,10% e tarifa plana (80 €/12 meses) NÃO verificados nesta fonte: seguem provisórios. | Tarifa plana: LETA art. 38 ter (12 meses + 12 se rendimentos < SMI; isenta cese e FP); valor fixado por LPGE. 80 € confirmado para 2023–2025 (RDL 13/2022 DT 5ª) e para 2027 (RDL 46/2026). Para 2026 NÃO achei norma que fixe o valor (LPGE prorrogada): 80 € é suposição. | Tarifa plana: BOE (RDL 13/2022 DT5ª; RDL 46/2026 para 2027) fixa a cuota reduzida em 80 €; a fiscalista indicou 88,64 €/mês. 88,64 = 80 + 0,9% (MEI) × 960 € — INFERÊNCIA minha, não verificada; confirmar no simulador da TGSS. Usado: 88,64.",
+  "sourceNote": "2027: MEI 1,0 ponto (0,17 trabalhador) pela LGSS DT 43ª, conferido em 18-dez-2026. | PROJEÇÃO 2027: tabela RETA 2027 = tabela 2025/2026 (RDL 46/2026) com bases máx. dos tramos 11–12 = teto 2027 (não verificado; usa 5.101,20). | PROJEÇÃO 2027: cópia dos valores de 2026 (nada oficial publicado salvo o indicado). Original: Tramos/bases (tabla reducida+general), CC 28,30%, CP 1,30% e MEI 0,90% CONFIRMADOS na Orden PJC/297/2026 art. RETA. Cese de actividad 0,90% e FP 0,10% e tarifa plana (80 €/12 meses) NÃO verificados nesta fonte: seguem provisórios. | Tarifa plana: LETA art. 38 ter (12 meses + 12 se rendimentos < SMI; isenta cese e FP); valor fixado por LPGE. 80 € confirmado para 2023–2025 (RDL 13/2022 DT 5ª) e para 2027 (RDL 46/2026). Para 2026 NÃO achei norma que fixe o valor (LPGE prorrogada): 80 € é suposição. | Tarifa plana: BOE (RDL 13/2022 DT5ª; RDL 46/2026 para 2027) fixa a cuota reduzida em 80 €; a fiscalista indicou 88,64 €/mês. 88,64 = 80 + 0,9% (MEI) × 960 € — INFERÊNCIA minha, não verificada; confirmar no simulador da TGSS. Usado: 88,64.",
   "retrievedAt": "2026-12-17",
   "rates": {
     "contingenciasComunes": 0.283,
     "contingenciasProfesionales": 0.013,
-    "mei": 0.009,
+    "mei": 0.01,
     "ceseActividad": 0.009,
     "formacionProfesional": 0.001
   },

@@ -2,7 +2,7 @@
   "year": 2027,
   "status": "projected",
   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
-  "sourceNote": "PROJEÇÃO 2027: cópia dos valores de 2026 (nada oficial publicado salvo o indicado). Original: LIRPF consolidada (BOE-A-2006-20764), CONFIRMADOS: art. 63 escala ESTATAL (9,5-24,5%), art. 57 mínimo 5.550, art. 58 descendentes 2.400/2.700/4.000/4.500, art. 19.2.f gastos 2.000, art. 20 reducción. NÃO verificado: escalas autonómicas (art. 74; cada CCAA aprova a sua) — engine usa a escala estatal como supletória (aproximação) e avisa. Faltam acréscimos (menor de 3 anos, ascendentes, discapacidade, >65 anos). | Escalas autonómicas: 15 CCAA de régimen común copiadas do Manual AEAT Renta 2025 (ejercicio 2025) e usadas como PROJEÇÃO para 2026 (status projected) até serem conferidas com as leis autonómicas 2026. Ceuta/Melilla e CCAA sem escala usam a estatal. País Vasco e Navarra (foral) NÃO suportados.",
+  "sourceNote": "2027 ATUALIZADO 18-dez-2026: dedução DA 61ª nova (RDL 38/2026 art. 5, BOE-A-2026-24120, convalidado por Resolución de 26-11-2026, BOE-A-2026-25021: 1.033,58 € até 18.004 €, limite 23.171,89 €); Valência pela Ley 5/2026 DT 3ª; Extremadura 7,75%/9,75%. Demais valores = cópia de 2026. | PROJEÇÃO 2027: cópia dos valores de 2026 (nada oficial publicado salvo o indicado). Original: LIRPF consolidada (BOE-A-2006-20764), CONFIRMADOS: art. 63 escala ESTATAL (9,5-24,5%), art. 57 mínimo 5.550, art. 58 descendentes 2.400/2.700/4.000/4.500, art. 19.2.f gastos 2.000, art. 20 reducción. NÃO verificado: escalas autonómicas (art. 74; cada CCAA aprova a sua) — engine usa a escala estatal como supletória (aproximação) e avisa. Faltam acréscimos (menor de 3 anos, ascendentes, discapacidade, >65 anos). | Escalas autonómicas: 15 CCAA de régimen común copiadas do Manual AEAT Renta 2025 (ejercicio 2025) e usadas como PROJEÇÃO para 2026 (status projected) até serem conferidas com as leis autonómicas 2026. Ceuta/Melilla e CCAA sem escala usam a estatal. País Vasco e Navarra (foral) NÃO suportados.",
   "retrievedAt": "2026-12-17",
   "stateScale": [
     {
@@ -300,11 +300,11 @@
     "EX": [
       {
         "upTo": 12450.0,
-        "rate": 0.08
+        "rate": 0.0775
       },
       {
         "upTo": 20200.0,
-        "rate": 0.1
+        "rate": 0.0975
       },
       {
         "upTo": 24200.0,
@@ -438,47 +438,47 @@
     "VC": [
       {
         "upTo": 12000.0,
-        "rate": 0.09
+        "rate": 0.087
       },
       {
         "upTo": 22000.0,
-        "rate": 0.12
+        "rate": 0.116
       },
       {
         "upTo": 32000.0,
-        "rate": 0.15
+        "rate": 0.145
       },
       {
         "upTo": 42000.0,
-        "rate": 0.175
+        "rate": 0.169
       },
       {
         "upTo": 52000.0,
-        "rate": 0.2
+        "rate": 0.193
       },
       {
         "upTo": 62000.0,
-        "rate": 0.225
+        "rate": 0.218
       },
       {
         "upTo": 72000.0,
-        "rate": 0.25
+        "rate": 0.243
       },
       {
         "upTo": 100000.0,
-        "rate": 0.265
+        "rate": 0.26
       },
       {
         "upTo": 150000.0,
-        "rate": 0.275
+        "rate": 0.2725
       },
       {
         "upTo": 200000.0,
-        "rate": 0.285
+        "rate": 0.2825
       },
       {
         "upTo": null,
-        "rate": 0.295
+        "rate": 0.2925
       }
     ]
   },
@@ -501,5 +501,12 @@
   },
   "regionalScalesYear": 2025,
   "regionalScalesStatus": "projected",
-  "regionalScalesSource": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/8-cumplimentacion-irpf/8_4-cuota-integra/8_4_3-gravamen-base-liquidable-general/8_4_3_2-cuota-integra-autonomica.html"
+  "regionalScalesSource": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/8-cumplimentacion-irpf/8_4-cuota-integra/8_4_3-gravamen-base-liquidable-general/8_4_3_2-cuota-integra-autonomica.html",
+  "workIncomeDeduction": {
+    "max": 1033.58,
+    "threshold1": 18004,
+    "threshold2": 23171.89,
+    "slope": 0.2,
+    "otherIncomeMax": 6500
+  }
 }

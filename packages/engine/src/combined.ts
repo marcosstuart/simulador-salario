@@ -22,7 +22,7 @@ export interface CombinedResult {
   paro?: ParoResult; freelance?: FreelanceResult; workNet: number; activityNet: number; startReductionApplied: number;
   beckhamApplied: boolean; beckhamLost: boolean; irpfIfBeckhamKept?: number;
   irpfTotal: number; irpfAlreadyPaid: number; rentaSettlement: number; // >0 a pagar na Renta, <0 devolução
-  netCash: number; netAfterSettlement: number; netMonthlyAvg: number; warnings: string[]; notes: string[];
+  netCash: number; netAfterSettlement: number; netMonthlyAvg: number; difficultJustification: { rate: number; cap: number; provisional: boolean }; warnings: string[]; notes: string[];
 }
 const r2 = (n: number) => Math.round(n * 100) / 100;
 const count = (m?: boolean[]) => (m ?? []).filter(Boolean).length;
@@ -121,7 +121,7 @@ export function calcCombined(i: CombinedInput): CombinedResult {
   // LIRPF art. 20: reducção calculada sobre íntegro − SS (sem os 2.000 €) e só se as rendas não isentas distintas do trabalho forem ≤ 6.500 €.
   const workPre = Math.max(0, employeeGross + paroTaxable - employeeSS - paroSS);
   const pre = freelance ? freelance.revenue - freelance.expenses : 0;       // expenses already include SS fee
-  const difficult = Math.min(Math.max(0, pre) * 0.05, 2000);
+  const difficult = Math.min(Math.max(0, pre) * taxMisc.difficultJustification.rate, taxMisc.difficultJustification.cap);
   const activityYield = Math.max(0, pre - difficult);
   const sa = taxMisc.startActivity;
   const startOk = !!i.startReduction && !i.mainClientIsFormerEmployer;
@@ -177,6 +177,7 @@ export function calcCombined(i: CombinedInput): CombinedResult {
     overlapMonths: overlap, pluriactividadRefund: refund, paro, freelance, workNet: r2(workNet), activityNet, startReductionApplied: startRed,
     beckhamApplied, beckhamLost, irpfIfBeckhamKept: irpfIfKept,
     irpfTotal, irpfAlreadyPaid: paid, rentaSettlement: settlement, netCash: cash, netAfterSettlement: netAfter,
+    difficultJustification: taxMisc.difficultJustification,
     netMonthlyAvg: r2(netAfter / Math.max(1, active.size)), warnings, notes,
   };
 }
