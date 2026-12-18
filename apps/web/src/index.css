@@ -145,3 +145,7 @@ ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column;
 .go { padding: 14px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 17px; }
 .go:disabled { opacity: .35; cursor: default; }
 .note .link { display: block; margin-top: 8px; text-align: left; font-size: 14px; }
+.titlebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lang { display: inline-flex; background: var(--fill); border-radius: 9px; padding: 2px; flex: none; }
+.lang button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 7px; min-height: 30px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
