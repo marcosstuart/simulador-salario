@@ -203,6 +203,16 @@ function Editor({ v, set, o }: { v: Inputs; set: (i: Inputs) => void; o: Output 
                   <Money id="paro-amount" value={v.paro.amount} onChange={(n) => paro({ amount: n })} unit="€ / mês" />
                 </Field>
                 <div className="line"><span>Durante quantos meses</span><Stepper label="Meses de seguro-desemprego" value={v.paro.months} min={1} max={24} onChange={(n) => paro({ months: n })} unit={monthsLabel} /></div>
+                {v.emp.on && (v.emp.mode === 'year' || v.emp.months >= 12) && !v.paro.lump && (
+                  <div className="note warn">
+                    <span>Seu emprego ocupa o ano inteiro, e o seguro-desemprego não é pago junto com um emprego. Por isso ele não entra na conta.</span>
+                    <button type="button" className="link" onClick={() => {
+                      const m = Math.max(1, 12 - Math.min(v.paro.months, 11));
+                      set({ ...v,
+                        emp: { ...v.emp, mode: 'month', months: m, amount: v.emp.mode === 'year' ? Math.round(v.emp.amount / v.emp.payments) : v.emp.amount },
+                      });
+                    }}>Trabalhar só {12 - Math.min(v.paro.months, 11)} {12 - Math.min(v.paro.months, 11) === 1 ? 'mês' : 'meses'} e receber o seguro-desemprego no resto do ano</button>
+                  </div>)}
                 {v.aut.on && (<>
                   <div className="line"><span>Receber tudo de uma vez para abrir o negócio</span><Switch label="Receber o seguro-desemprego de uma vez" on={v.paro.lump} onChange={(b) => paro({ lump: b })} /></div>
                   <p className="small muted">Desligado: você continua recebendo todo mês mesmo sendo autônomo, por até 9 meses. Ligado: o chamado pagamento único, sem imposto, que precisa ser pedido antes de se registrar como autônomo.</p>
@@ -394,46 +404,14 @@ function load(): { list: Sc[]; active: number | 'compare'; unit: Unit } | null {
 }
 const LETTERS = ['A', 'B', 'C', 'D'];
 
-/** Primeira tela: uma pergunta só, para montar o simulador já no caso da pessoa. */
-function Start({ go }: { go: (k: { emp: boolean; aut: boolean; paro: boolean }) => void }) {
-  const [k, setK] = useState({ emp: false, aut: false, paro: false });
-  const opts: [keyof typeof k, string, string][] = [
-    ['emp', 'Emprego', 'Salário de uma empresa, com contrato'],
-    ['aut', 'Por conta própria', 'Autônomo, freelancer ou consultoria: você emite nota para clientes'],
-    ['paro', 'Seguro-desemprego', 'O "paro" que o governo espanhol paga a quem perdeu o emprego'],
-  ];
-  const any = k.emp || k.aut || k.paro;
-  return (
-    <section className="start">
-      <h2>De onde vem (ou vai vir) o seu dinheiro este ano?</h2>
-      <p className="muted">Marque tudo o que vale para você. Pode ser mais de um, e dá para mudar depois.</p>
-      <div className="stack">
-        {opts.map(([id, t, d]) => (
-          <button type="button" key={id} className="pick" role="checkbox" aria-checked={k[id]} onClick={() => setK({ ...k, [id]: !k[id] })}>
-            <span className="box" aria-hidden="true">{k[id] && <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8" /></svg>}</span>
-            <span><b>{t}</b><span className="small muted" style={{ display: 'block' }}>{d}</span></span>
-          </button>))}
-      </div>
-      <button type="button" className="go" disabled={!any} onClick={() => go(k)}>Continuar</button>
-      {!any && <p className="small muted" style={{ textAlign: 'center' }}>Marque ao menos uma opção para continuar.</p>}
-      <p className="small muted">Não precisa saber nada de imposto espanhol. Você digita quanto espera ganhar e vê quanto sobra.</p>
-    </section>
-  );
-}
-const blank = (k: { emp: boolean; aut: boolean; paro: boolean }): Inputs => ({
-  ...DEFAULTS,
-  emp: { ...DEFAULTS.emp, on: k.emp, amount: 0 },
-  aut: { ...DEFAULTS.aut, on: k.aut, mode: 'month', amount: 0 },
-  paro: { ...DEFAULTS.paro, on: k.paro, amount: 0 },
-});
+const FIRST: Inputs = { ...DEFAULTS, emp: { ...DEFAULTS.emp, amount: 0 } };
 
 export function App() {
   const saved = useMemo(load, []);
-  const [started, setStarted] = useState(!!saved);
-  const [list, setList] = useState<Sc[]>(saved?.list ?? [{ id: 1, name: 'Cenário A', inputs: DEFAULTS }]);
+  const [list, setList] = useState<Sc[]>(saved?.list ?? [{ id: 1, name: 'Cenário A', inputs: FIRST }]);
   const [active, setActive] = useState<number | 'compare'>(saved?.active ?? 1);
   const [unit, setUnit] = useState<Unit>(saved?.unit ?? 'month');
-  useEffect(() => { if (!started) return; try { localStorage.setItem(KEY, JSON.stringify({ list, active, unit })); } catch { /* sem armazenamento: segue sem salvar */ } }, [list, active, unit, started]);
+  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify({ list, active, unit })); } catch { /* sem armazenamento: segue sem salvar */ } }, [list, active, unit]);
 
   const outs = useMemo(() => Object.fromEntries(list.map((s) => [s.id, compute(s.inputs)])) as Record<number, Output>, [list]);
   const cur = list.find((s) => s.id === active) ?? (active === 'compare' ? undefined : list[0]);
@@ -446,14 +424,8 @@ export function App() {
     setList([...list, { id: nextId, name, inputs: JSON.parse(JSON.stringify(base.inputs)) }]); setActive(nextId);
   };
   const remove = (id: number) => { const l = list.filter((s) => s.id !== id); setList(l); setActive(l[0].id); };
-  const reset = () => { try { localStorage.removeItem(KEY); } catch { /* ok */ } setList([{ id: 1, name: 'Cenário A', inputs: DEFAULTS }]); setActive(1); setStarted(false); };
+  const reset = () => { try { localStorage.removeItem(KEY); } catch { /* ok */ } setList([{ id: 1, name: 'Cenário A', inputs: FIRST }]); setActive(1); };
 
-  if (!started) return (
-    <main className="page">
-      <header className="top"><h1>Salário líquido na Espanha</h1></header>
-      <Start go={(k) => { setList([{ id: 1, name: 'Cenário A', inputs: blank(k) }]); setActive(1); setStarted(true); }} />
-    </main>
-  );
   return (
     <main className="page">
       <header className="top">
