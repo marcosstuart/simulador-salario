@@ -16,6 +16,35 @@ export interface EmployeeResult {
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
+/** Cotização adicional de solidaridad do trabalhador, por mês, sobre a retribuição mensal acima da base máxima (Orden de cotização, art. 17). */
+export function solidarityWorkerMonthly(ss: RulesYear['socialSecurity'], monthlyRemuneration: number): number {
+  let prev = ss.monthlyBaseMax, total = 0;
+  for (const t of ss.solidarityWorker) {
+    const top = t.upTo ?? Infinity;
+    if (monthlyRemuneration > prev) total += (Math.min(monthlyRemuneration, top) - prev) * t.rate;
+    prev = top;
+  }
+  return total;
+}
+
+/** Fator da dedução de Ceuta/Melilla (LIRPF art. 68.4): 60% da cuota para residentes, assumindo que toda a renda é obtida na cidade. 1 nas demais regiões. */
+export function ceutaMelillaFactor(irpf: RulesYear['irpf'], region: string | undefined): number {
+  return region && ['CE', 'ML'].includes(region) ? 1 - (irpf.ceutaMelillaDeduction ?? 0) : 1;
+}
+
+/** Quota do mínimo pessoal e familiar: parte estatal com o mínimo do Estado; parte regional com o mínimo da comunidade, se ela tiver um próprio (LIRPF art. 56.3). */
+export function minimumTax(irpf: RulesYear['irpf'], region: string | undefined, children: number, regionalScale: { upTo: number | null; rate: number }[]): number {
+  const own = region ? irpf.regionalMinimums?.[region] : undefined;
+  const sum = (personal: number, kids: number[]) => {
+    let m = personal;
+    for (let k = 0; k < children; k++) m += kids[Math.min(k, kids.length - 1)];
+    return m;
+  };
+  const stateMin = sum(irpf.personalMinimum, irpf.descendantsMinimum);
+  const regionalMin = own ? sum(own.personal, own.descendants) : stateMin;
+  return applyScale(stateMin, irpf.stateScale) + applyScale(regionalMin, regionalScale);
+}
+
 export const FORAL = ['PV', 'NC'];
 export function regionWarnings(irpf: RulesYear['irpf'], region: string | undefined, found: boolean): string[] {
   const w: string[] = [];
@@ -54,24 +83,21 @@ export function calcEmployee(input: EmployeeInput): EmployeeResult {
   const monthlyBase = Math.min(Math.max(input.grossAnnual / 12, ss.monthlyBaseMin), ss.monthlyBaseMax);
   const rate = w.contingenciasComunes + w.mei + w.formacionProfesional +
     (input.contract === 'indefinido' ? w.desempleoIndefinido : w.desempleoTemporal);
-  const ssAnnual = r2(monthlyBase * 12 * rate);
+  const ssAnnual = r2(monthlyBase * 12 * rate + solidarityWorkerMonthly(ss, input.grossAnnual / 12) * 12);
 
   const gross = input.grossAnnual;
   // LIRPF art. 20: a redução usa o rendimento SEM os 2.000 € de "otros gastos" (só gastos 19.2 a-e = SS)
   const rnPre = Math.max(0, gross - ssAnnual);
   const rnReduced = Math.max(0, rnPre - workReduction(rnPre, irpf.workIncomeReduction) - irpf.otherExpenses);
 
-  const kids = irpf.descendantsMinimum;
-  let minimum = irpf.personalMinimum;
-  for (let i = 0; i < input.children; i++) minimum += kids[Math.min(i, kids.length - 1)];
 
   const regional = input.region ? irpf.regionalScales[input.region] : undefined;
   warnings.push(...regionWarnings(irpf, input.region, !!regional));
   const regionalScale = regional ?? irpf.stateScale;
 
   const gross_tax = applyScale(rnReduced, irpf.stateScale) + applyScale(rnReduced, regionalScale);
-  const min_tax = applyScale(minimum, irpf.stateScale) + applyScale(minimum, regionalScale);
-  let irpfAnnual = Math.max(0, gross_tax - min_tax);
+  const min_tax = minimumTax(irpf, input.region, input.children, regionalScale);
+  let irpfAnnual = Math.max(0, gross_tax - min_tax) * ceutaMelillaFactor(irpf, input.region);
   const dd = irpf.workIncomeDeduction; // LIRPF DA 61ª (RDL 5/2026 art. 28)
   if (dd && gross < dd.threshold2) {
     const d = gross <= dd.threshold1 ? dd.max : Math.max(0, dd.max - dd.slope * (gross - dd.threshold1));

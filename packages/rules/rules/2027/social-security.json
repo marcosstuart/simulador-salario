@@ -2,15 +2,29 @@
   "year": 2027,
   "status": "projected",
   "source": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-7296",
-  "sourceNote": "PROJEÇÃO 2027: base máxima 2027 NÃO verificada (usa 5.101,20 € de 2026); tipos de 2026. | PROJEÇÃO 2027: cópia dos valores de 2026 (nada oficial publicado salvo o indicado). Original: Orden PJC/297/2026 (BOE-A-2026-7296), arts. 3-4 e página Seg. Social. monthlyBaseMin = grupos 4-7 (1.424,40); grupo 1 = 1.989,30, grupo 2 = 1.649,70, grupo 3 = 1.435,20 (ainda não modelados por grupo).",
+  "sourceNote": "COTIZAÇÃO DE SOLIDARIDAD (trabalhador): Orden PJC/297/2026 art. 17 — 0,19% entre 5.101,21 e 5.611,32; 0,21% até 7.651,80; 0,24% acima (mensal, Régimen General), conferido em 18-dez-2026. 2027 = cópia de 2026 (projeção). | 2027: MEI 1,0 ponto (0,17 trabalhador) pela LGSS DT 43ª, conferido em 18-dez-2026. | PROJEÇÃO 2027: base máxima 2027 NÃO verificada (usa 5.101,20 € de 2026); tipos de 2026. | PROJEÇÃO 2027: cópia dos valores de 2026 (nada oficial publicado salvo o indicado). Original: Orden PJC/297/2026 (BOE-A-2026-7296), arts. 3-4 e página Seg. Social. monthlyBaseMin = grupos 4-7 (1.424,40); grupo 1 = 1.989,30, grupo 2 = 1.649,70, grupo 3 = 1.435,20 (ainda não modelados por grupo).",
   "retrievedAt": "2026-12-17",
   "monthlyBaseMin": 1424.4,
   "monthlyBaseMax": 5101.2,
   "worker": {
     "contingenciasComunes": 0.047,
-    "mei": 0.0015,
+    "mei": 0.0017,
     "formacionProfesional": 0.001,
     "desempleoIndefinido": 0.0155,
     "desempleoTemporal": 0.016
-  }
+  },
+  "solidarityWorker": [
+    {
+      "upTo": 5611.32,
+      "rate": 0.0019
+    },
+    {
+      "upTo": 7651.8,
+      "rate": 0.0021
+    },
+    {
+      "upTo": null,
+      "rate": 0.0024
+    }
+  ]
 }

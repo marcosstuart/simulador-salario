@@ -2,7 +2,7 @@
   "year": 2027,
   "status": "projected",
   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740",
-  "sourceNote": "PROJEÇÃO 2027. Confirmado no RDL 46/2026 (BOE-A-2026-26373): limiar de pluriactividad 18.138,72 € e cuota reducida (tarifa plana) de 80 €. Resto = valores de 2026. | PROJEÇÃO 2027: cópia dos valores de 2026 (nada oficial publicado salvo o indicado). Original: CONFIRMADOS no BOE/AEAT: LIVA arts. 21, 25, 69, 84, 90 (21%), 91.Uno (10%), 91.Dos (4%), 94, 163 terdecies (criterio de caja); RIRPF arts. 95 (15%/7%), 109-110 (130: 20% acumulado, dispensa 70%); Orden PJC/297/2026 (pluriactividad 17.323,68 €/50%); AEAT: prazos 303 e 130 (1–20 abr/jul/out; 1–30 jan). NÃO modelado: dedução de 2% no 130 (rendimentos baixos, instruções AEAT), IGIC/IPSI, regime OSS (>10.000 € só p/ serviços eletrónicos/telecom e vendas à distância), recargo de equivalencia, módulos. | Beckham: LIRPF art. 93 (24% até 600.000 €, 47% acima; ano de residência + 5; exige não ter estabelecimento permanente — autônomo exclui) e RIRPF 115-118 (exclusão vale no período em que ocorre; renúncia irreversível). Redução 20% início de atividade: LIRPF art. 32.3 (1º ano com rendimento positivo + seguinte; base máx. 100.000 €; não vale se >50% da receita vem de quem pagou trabalho no ano anterior ao início).",
+  "sourceNote": "RETENÇÃO MÍNIMA contratos < 1 ano: 2% (1% Ceuta/Melilla), RIRPF art. 86.2, texto BOE conferido em 18-dez-2026. | GASTOS DE DIFÍCIL JUSTIFICAÇÃO: 2027: volta ao RIRPF art. 30.2.4ª (5%, teto 2.000 €), segundo a conferência de 18-12-2026. | PROJEÇÃO 2027. Confirmado no RDL 46/2026 (BOE-A-2026-26373): limiar de pluriactividad 18.138,72 € e cuota reducida (tarifa plana) de 80 €. Resto = valores de 2026. | PROJEÇÃO 2027: cópia dos valores de 2026 (nada oficial publicado salvo o indicado). Original: CONFIRMADOS no BOE/AEAT: LIVA arts. 21, 25, 69, 84, 90 (21%), 91.Uno (10%), 91.Dos (4%), 94, 163 terdecies (criterio de caja); RIRPF arts. 95 (15%/7%), 109-110 (130: 20% acumulado, dispensa 70%); Orden PJC/297/2026 (pluriactividad 17.323,68 €/50%); AEAT: prazos 303 e 130 (1–20 abr/jul/out; 1–30 jan). NÃO modelado: dedução de 2% no 130 (rendimentos baixos, instruções AEAT), IGIC/IPSI, regime OSS (>10.000 € só p/ serviços eletrónicos/telecom e vendas à distância), recargo de equivalencia, módulos. | Beckham: LIRPF art. 93 (24% até 600.000 €, 47% acima; ano de residência + 5; exige não ter estabelecimento permanente — autônomo exclui) e RIRPF 115-118 (exclusão vale no período em que ocorre; renúncia irreversível). Redução 20% início de atividade: LIRPF art. 32.3 (1º ano com rendimento positivo + seguinte; base máx. 100.000 €; não vale se >50% da receita vem de quem pagou trabalho no ano anterior ao início).",
   "retrievedAt": "2026-12-17",
   "iva": {
     "general": 0.21,
@@ -12,7 +12,9 @@
   "withholding": {
     "professional": 0.15,
     "professionalNew": 0.07,
-    "newActivityYears": 3
+    "newActivityYears": 3,
+    "shortContractMin": 0.02,
+    "shortContractMinCeutaMelilla": 0.01
   },
   "paymentOnAccount": {
     "rate": 0.2,
@@ -37,6 +39,11 @@
     "rateAbove": 0.47,
     "extraYears": 5,
     "withholdingWork": 0.24
+  },
+  "difficultJustification": {
+    "rate": 0.05,
+    "cap": 2000,
+    "provisional": false
   },
   "startActivity": {
     "reduction": 0.2,

@@ -124,12 +124,18 @@ export function compute(i: Inputs, depth = 0): Output {
   if (na > 0 || np > 0 || lump) confidence = 'media';
   if (na > 0 && i.aut.costMode === 'estimate') reasons.push('Os gastos do negócio são uma estimativa do simulador, não um número seu.');
   if (na > 0) reasons.push('O imposto do autônomo depende do que você realmente faturar e gastar.');
+  if (na > 0 && r.difficultJustification.provisional) { confidence = confidence === 'alta' ? 'media' : confidence; reasons.push('Contei um desconto de 10% (até 3.000 €) sobre o lucro de autônomo, previsto num decreto de novembro de 2026 que o Congresso ainda não confirmou. Se não for confirmado, o imposto sobe algumas centenas de euros.'); }
   if (np > 0) reasons.push('Não considerei imposto retido pelo SEPE sobre o seguro-desemprego; ele é acertado na declaração.');
   if (lump) { notes.push({ tone: 'warn', text: 'Receber o seguro-desemprego de uma vez tem condições: o SEPE só paga o que você comprovar que vai investir no negócio, e o pedido precisa ser feito antes de se registrar como autônomo. Confirme no SEPE antes de contar com o valor.' }); confidence = 'indicativa'; reasons.push('O pagamento único do seguro-desemprego está simplificado: na prática o SEPE paga de uma vez só o que você comprovar como investimento.'); }
-  if (r.beckhamLost) { confidence = 'indicativa'; reasons.push('Perder a Lei Beckham tem regras de transição que não simulei em detalhe.'); }
-  if (i.beckham && !r.beckhamLost) reasons.push('Na Lei Beckham, rendas de fora da Espanha e de investimentos não entram nesta conta.');
+  if (r.beckhamLost) { confidence = 'media'; reasons.push('Quem sai da Lei Beckham perde o regime no ano inteiro (regulamento do imposto, art. 118), e foi assim que calculei. A lei abre exceção para atividade de empreendedor, empresas emergentes e pesquisa e inovação, que não simulei.'); }
+  if (i.beckham && !r.beckhamLost) { if (confidence === 'alta') confidence = 'media'; reasons.push('Na Lei Beckham, rendas de fora da Espanha e de investimentos não entram nesta conta. Calculei 24% sobre o salário bruto, sem descontar a previdência: é o que o texto da lei indica, mas nenhuma frase diz isso com todas as letras. Confirme com um contador.'); }
   if (na > 0 && ['CN', 'CE', 'ML'].includes(i.region)) confidence = 'indicativa';
-  reasons.push('As tabelas de imposto regional usadas são as de 2025; as de 2026 ainda não foram todas publicadas.');
+  if (['PV', 'NC'].includes(i.region)) { confidence = 'indicativa'; reasons.push('País Basco e Navarra têm imposto de renda próprio, que o simulador não calcula. Usei a regra geral só como aproximação.'); }
+  else if (['CE', 'ML'].includes(i.region)) reasons.push('Contei a dedução de 60% do imposto que Ceuta e Melilla dão a quem mora lá, supondo que todo o seu rendimento é obtido na cidade. Se parte vier de fora, o imposto é maior.');
+  else if (i.region === 'IB') reasons.push('A tabela de imposto das Ilhas Baleares foi conferida com a lei regional de 2026. Os mínimos pessoais da região são cálculo meu a partir do aumento de 10% previsto na lei (diferença de poucos euros). Não considerei deduções regionais.');
+  else reasons.push('A tabela de imposto e o mínimo pessoal da sua região foram conferidos com a lei regional de 2026. Não considerei deduções regionais (aluguel, nascimento etc.).');
+  if (ne > 0 && i.emp.contract === 'temporal' && ne < 12) reasons.push('Em contrato de menos de um ano a empresa retém no mínimo 2% de imposto por mês (já contei). Se o imposto real for menor, a diferença volta na declaração; o total do ano não muda.');
+  if (na > 0 && i.aut.firstTime) reasons.push('O valor da tarifa de estreante em 2026 (cerca de 89 € por mês) é uma estimativa: nenhuma norma publicada fixa esse número. O erro máximo é de uns 100 € por ano.');
   if (i.children > 0) reasons.push('Considerei que os filhos contam 100% para você e que não há outras deduções (aluguel, hipoteca, deficiência).');
 
   const names: Record<Kind, string> = { emp: 'com emprego', aut: 'como autônomo', both: 'com emprego e como autônomo', paro: 'com seguro-desemprego', autparo: 'como autônomo, com seguro-desemprego', none: 'sem renda' };

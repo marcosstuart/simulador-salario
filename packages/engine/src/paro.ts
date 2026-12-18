@@ -50,8 +50,8 @@ export function calcParo(i: ParoInput): ParoResult {
       total += (i.fixedMonthlyAmount ?? paroMonthlyAmount(i.year, i.baseReguladoraMonthly, i.children, i.daysAlreadyPaid + d).amount) * days / 30;
     }
     const lump = r2(total * (1 - (i.pagoUnicoInterestDiscount ?? 0)));
-    warnings.push('Pagamento único: o SEPE desconta o juro legal do dinheiro (taxa não verificada; aqui 0% salvo indicação).');
-    notes.push('Pagamento único: pedir ANTES do alta no RETA; iniciar a atividade em 1 mês da resolução; isento de IRPF se aplicado à atividade e mantida 5 anos (LIRPF 7.n). Não pode voltar a capitalizar em 4 anos.');
+    warnings.push('Pagamento único: pela norma (RD 1044/1985 art. 1.2) o valor é o atual, descontado o interés básico del Banco de España. Essa taxa não foi encontrada; aqui o desconto é 0% salvo indicação.');
+    notes.push('Pagamento único: pedir ANTES do alta no RETA; iniciar a atividade em até 1 mês depois de receber (RD 1044/1985 art. 4.1); exige ≥ 3 mensalidades pendentes e não ter usado o direito nos 4 anos anteriores (art. 2); isento de IRPF se aplicado à atividade e mantida 5 anos, sem limite de valor (LIRPF 7.n, texto atual). Não modelado: o SEPE devolve parte da cuota de autônomo durante o período que a prestação duraria (art. 4.2).');
     notes.push(`Referência mensal sem capitalizar: ${fixed.amount.toFixed(2)} € (limites ${fixed.min}–${fixed.max} €).`);
     return { gross: lump, monthsPaid: 0, monthly, lumpSum: lump, lumpSumTaxExempt: true, warnings, notes };
   }

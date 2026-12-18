@@ -1,5 +1,5 @@
 import { loadRules } from '@sim/rules';
-import { applyScale, regionWarnings } from './employee';
+import { applyScale, ceutaMelillaFactor, minimumTax, regionWarnings, solidarityWorkerMonthly } from './employee';
 import { calcFreelance, type FreelanceInput, type FreelanceResult } from './freelance';
 import { calcParo, type ParoInput, type ParoResult } from './paro';
 
@@ -22,7 +22,7 @@ export interface CombinedResult {
   paro?: ParoResult; freelance?: FreelanceResult; workNet: number; activityNet: number; startReductionApplied: number;
   beckhamApplied: boolean; beckhamLost: boolean; irpfIfBeckhamKept?: number;
   irpfTotal: number; irpfAlreadyPaid: number; rentaSettlement: number; // >0 a pagar na Renta, <0 devolução
-  netCash: number; netAfterSettlement: number; netMonthlyAvg: number; warnings: string[]; notes: string[];
+  netCash: number; netAfterSettlement: number; netMonthlyAvg: number; difficultJustification: { rate: number; cap: number; provisional: boolean }; warnings: string[]; notes: string[];
 }
 const r2 = (n: number) => Math.round(n * 100) / 100;
 const count = (m?: boolean[]) => (m ?? []).filter(Boolean).length;
@@ -47,8 +47,9 @@ export function calcCombined(i: CombinedInput): CombinedResult {
   warnings.push(...regionWarnings(irpf, i.region, !!regional));
   const rs = regional ?? irpf.stateScale;
   const fullTax = (base: number) => applyScale(base, irpf.stateScale) + applyScale(base, rs);
-  const minimum = irpf.personalMinimum + irpf.descendantsMinimum.reduce((a, v, idx) => a + (idx < (i.children ?? 0) ? v : 0), 0);
-  const ordinaryTax = (base: number) => Math.max(0, fullTax(base) - fullTax(minimum));
+  const minTax = minimumTax(irpf, i.region, i.children ?? 0, rs);
+  const cmFactor = ceutaMelillaFactor(irpf, i.region);
+  const ordinaryTax = (base: number) => Math.max(0, fullTax(base) - minTax) * cmFactor;
 
   // ---- employee side
   const eMonths = count(i.employee?.months);
@@ -58,7 +59,7 @@ export function calcCombined(i: CombinedInput): CombinedResult {
     employeeGross = r2(e.grossAnnualFullYear * eMonths / 12);
     const mBase = Math.min(Math.max(e.grossAnnualFullYear / 12, ss.monthlyBaseMin), ss.monthlyBaseMax);
     const rate = w.contingenciasComunes + w.mei + w.formacionProfesional + (e.contract === 'indefinido' ? w.desempleoIndefinido : w.desempleoTemporal);
-    employeeSS = r2(mBase * eMonths * rate);
+    employeeSS = r2(mBase * eMonths * rate + solidarityWorkerMonthly(ss, e.grossAnnualFullYear / 12) * eMonths);
     employeeCC = mBase * eMonths * (w.contingenciasComunes + taxMisc.employerContingenciasComunes);
     if (i.beckham) {
       employerWithheld = r2(employeeGross * taxMisc.beckham.withholdingWork);
@@ -71,6 +72,10 @@ export function calcCombined(i: CombinedInput): CombinedResult {
       const dd = irpf.workIncomeDeduction;
       if (dd && expected < dd.threshold2) wTax = Math.max(0, wTax - (expected <= dd.threshold1 ? dd.max : Math.max(0, dd.max - dd.slope * (expected - dd.threshold1))));
       employerWithheld = r2(wTax / Math.max(1, expected) * employeeGross);
+      if (e.withholdOnActualPay) { // contrato de menos de 1 ano: piso de retenção (RIRPF art. 86.2); a diferença volta na declaração
+        const floor = i.region && ['CE', 'ML'].includes(i.region) ? taxMisc.withholding.shortContractMinCeutaMelilla : taxMisc.withholding.shortContractMin;
+        employerWithheld = Math.max(employerWithheld, r2(employeeGross * floor));
+      }
     }
   }
 
@@ -121,7 +126,7 @@ export function calcCombined(i: CombinedInput): CombinedResult {
   // LIRPF art. 20: reducção calculada sobre íntegro − SS (sem os 2.000 €) e só se as rendas não isentas distintas do trabalho forem ≤ 6.500 €.
   const workPre = Math.max(0, employeeGross + paroTaxable - employeeSS - paroSS);
   const pre = freelance ? freelance.revenue - freelance.expenses : 0;       // expenses already include SS fee
-  const difficult = Math.min(Math.max(0, pre) * 0.05, 2000);
+  const difficult = Math.min(Math.max(0, pre) * taxMisc.difficultJustification.rate, taxMisc.difficultJustification.cap);
   const activityYield = Math.max(0, pre - difficult);
   const sa = taxMisc.startActivity;
   const startOk = !!i.startReduction && !i.mainClientIsFormerEmployer;
@@ -177,6 +182,7 @@ export function calcCombined(i: CombinedInput): CombinedResult {
     overlapMonths: overlap, pluriactividadRefund: refund, paro, freelance, workNet: r2(workNet), activityNet, startReductionApplied: startRed,
     beckhamApplied, beckhamLost, irpfIfBeckhamKept: irpfIfKept,
     irpfTotal, irpfAlreadyPaid: paid, rentaSettlement: settlement, netCash: cash, netAfterSettlement: netAfter,
+    difficultJustification: taxMisc.difficultJustification,
     netMonthlyAvg: r2(netAfter / Math.max(1, active.size)), warnings, notes,
   };
 }

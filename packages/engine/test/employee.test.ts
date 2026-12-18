@@ -5,9 +5,9 @@ import { loadRules, Scale, SocialSecurityRules } from '@sim/rules';
 const base = { year: 2026, payments: 12 as const, contract: 'indefinido' as const, children: 0 };
 
 describe('rules schema', () => {
-  it('loads 2026 and flags non-confirmed status', () => {
-    const r = loadRules(2026);
-    expect(r.irpf.status).not.toBe('confirmed');
+  it('2026 irpf conferido com a lei (18-dez-2026); 2027 segue como projeção', () => {
+    expect(loadRules(2026).irpf.status).toBe('confirmed');
+    expect(loadRules(2027).irpf.status).not.toBe('confirmed');
   });
   it('rejects rules without a source', () => {
     expect(() => SocialSecurityRules.parse({ year: 2026, status: 'confirmed' })).toThrow();
@@ -52,9 +52,12 @@ describe('employee engine', () => {
     const r = calcEmployee({ ...base, grossAnnual: 30000 });
     expect(r.ssAnnual).toBeCloseTo(30000 * 0.065, 2);
   });
-  it('SS is capped by the maximum base', () => {
+  it('SS ordinária é limitada pela base máxima; acima dela só entra a solidaridad', () => {
     const r = calcEmployee({ ...base, grossAnnual: 200000 });
-    expect(r.ssAnnual).toBeCloseTo(5101.2 * 12 * 0.065, 2);
+    const m = 200000 / 12;
+    const solidarity = ((5611.32 - 5101.2) * 0.0019 + (7651.8 - 5611.32) * 0.0021 + (m - 7651.8) * 0.0024) * 12;
+    expect(r.ssAnnual).toBeCloseTo(5101.2 * 12 * 0.065 + solidarity, 1);
+    expect(solidarity).toBeCloseTo(322.67, 1);
   });
   it('more gross => more net (monotonic)', () => {
     let prev = 0;
@@ -75,9 +78,10 @@ describe('employee engine', () => {
     expect(b.netMonthly).toBeLessThan(a.netMonthly);
   });
   it('warns when rules are not confirmed or regional scale is missing', () => {
-    const r = calcEmployee({ ...base, grossAnnual: 30000, region: 'MD' });
+    const r = calcEmployee({ ...base, year: 2027, grossAnnual: 30000, region: 'MD' });
     expect(r.warnings.length).toBeGreaterThanOrEqual(2);
     expect(r.ruleStatus).toBe('provisional');
+    expect(calcEmployee({ ...base, grossAnnual: 30000, region: 'MD' }).ruleStatus).toBe('confirmed');
   });
 });
 
@@ -88,5 +92,19 @@ describe('auditoria: art. 20 e DA 61ª (cálculo à mão)', () => {
   });
   it('17.094 € (SMI): IRPF zero', () => {
     expect(calcEmployee({ year: 2026, grossAnnual: 17094, payments: 12, contract: 'indefinido', children: 0 }).irpfAnnual).toBe(0);
+  });
+});
+
+describe('cotização adicional de solidaridad (Orden PJC/297/2026 art. 17)', () => {
+  it('não cobra nada até 61.214,40 € por ano (base máxima × 12)', () => {
+    const r = calcEmployee({ ...base, grossAnnual: 61214.4 });
+    expect(r.ssAnnual).toBeCloseTo(5101.2 * 12 * 0.065, 2);
+  });
+  it('100.000 €: soma das três faixas, só a parte do trabalhador', () => {
+    const m = 100000 / 12;
+    const extra = (5611.32 - 5101.2) * 0.0019 + (7651.8 - 5611.32) * 0.0021 + (m - 7651.8) * 0.0024;
+    const r = calcEmployee({ ...base, grossAnnual: 100000 });
+    expect(r.ssAnnual).toBeCloseTo(5101.2 * 12 * 0.065 + extra * 12, 1);
+    expect(extra * 12).toBeCloseTo(82.68, 1);
   });
 });
