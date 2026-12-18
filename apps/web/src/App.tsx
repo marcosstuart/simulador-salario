@@ -152,7 +152,7 @@ function Editor({ v, set, o }: { v: Inputs; set: (i: Inputs) => void; o: Output 
                           <span className="muted small">para</span>
                           <div className="line" style={{ flexWrap: 'nowrap' }}>
                             <select aria-label="Tipo de cliente" value={x.client} onChange={(e) => upd({ client: e.target.value as Client })}>
-                              <option value="es">Empresa na Espanha</option><option value="pv">Pessoa física na Espanha</option><option value="ab">Cliente de fora da Espanha</option></select>
+                              <option value="es">Empresa (Espanha)</option><option value="pv">Pessoa (Espanha)</option><option value="ab">Cliente de fora</option></select>
                             {v.aut.invoices.length > 1 && <button type="button" className="link" aria-label="Remover esta linha" onClick={() => aut({ invoices: v.aut.invoices.filter((_, j) => j !== k) })}>Remover</button>}
                           </div>
                         </div>);
@@ -305,6 +305,7 @@ function Result({ o, unit, setUnit }: { o: Output; unit: Unit; setUnit: (u: Unit
           </div>)}
         </div>)}
 
+      {!empty && (
       <div className="card">
         <div className="line"><h3 style={{ fontSize: 17 }}>Dá para confiar neste número?</h3><span className={`pill ${o.confidence}`}>{confLabel}</span></div>
         <p className="small muted">{o.confidence === 'alta' ? 'A conta de salário segue as tabelas oficiais de 2026. O valor real costuma ficar próximo.' : o.confidence === 'media' ? 'Bom para comparar caminhos e decidir. O valor final depende dos pontos abaixo.' : 'Use para ter ordem de grandeza. Antes de decidir, confirme com um contador os pontos abaixo.'}</p>
@@ -345,6 +346,7 @@ function Result({ o, unit, setUnit }: { o: Output; unit: Unit; setUnit: (u: Unit
           </details>
         </details>
       </div>
+      )}
     </div>
   );
 }
@@ -408,11 +410,12 @@ function Start({ go }: { go: (k: { emp: boolean; aut: boolean; paro: boolean }) 
       <div className="stack">
         {opts.map(([id, t, d]) => (
           <button type="button" key={id} className="pick" role="checkbox" aria-checked={k[id]} onClick={() => setK({ ...k, [id]: !k[id] })}>
-            <span className="box" aria-hidden="true">{k[id] ? '✓' : ''}</span>
+            <span className="box" aria-hidden="true">{k[id] && <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8" /></svg>}</span>
             <span><b>{t}</b><span className="small muted" style={{ display: 'block' }}>{d}</span></span>
           </button>))}
       </div>
       <button type="button" className="go" disabled={!any} onClick={() => go(k)}>Continuar</button>
+      {!any && <p className="small muted" style={{ textAlign: 'center' }}>Marque ao menos uma opção para continuar.</p>}
       <p className="small muted">Não precisa saber nada de imposto espanhol. Você digita quanto espera ganhar e vê quanto sobra.</p>
     </section>
   );
@@ -463,7 +466,7 @@ export function App() {
       </header>
 
       {active === 'compare' || !cur ? <Compare list={list} outs={outs} unit={unit} setUnit={setUnit} /> : (<>
-        <div className="mini" aria-hidden="true"><span className="muted small">Fica com você no ano</span><span><b className="num">{eur(outs[cur.id].net)}</b></span></div>
+        {outs[cur.id].gross > 0 && <div className="mini" aria-hidden="true"><span className="muted small">Fica com você no ano</span><span><b className="num">{eur(outs[cur.id].net)}</b></span></div>}
         {list.length > 1 && (
           <div className="line">
             <input className="name" aria-label="Nome deste cenário" value={cur.name} maxLength={24} onChange={(e) => setList(list.map((s) => (s.id === cur.id ? { ...s, name: e.target.value } : s)))} />
